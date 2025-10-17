@@ -68,10 +68,6 @@ jspm_packages/
 # DynamoDB Local files
 .dynamodb/
 
-# Generated proposals
-*.md
-*.json
-*.pdf
 !README.md
 !templates/templates.json
 
