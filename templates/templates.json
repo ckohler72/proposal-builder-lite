@@ -1,0 +1,51 @@
+{
+  "templates": [
+    {
+      "name": "web-development",
+      "description": "Template for web development projects",
+      "fields": [
+        { "name": "title", "label": "Project Title", "type": "input", "required": true },
+        { "name": "client", "label": "Client Name", "type": "input", "required": true },
+        { "name": "projectType", "label": "Project Type", "type": "list", "choices": ["Website", "Web Application", "E-commerce", "API Development", "Other"], "required": true },
+        { "name": "description", "label": "Project Description", "type": "editor", "required": true },
+        { "name": "technologies", "label": "Technologies Used", "type": "input", "required": true },
+        { "name": "scope", "label": "Scope of Work", "type": "scope", "required": true },
+        { "name": "timeline", "label": "Timeline", "type": "input", "required": true },
+        { "name": "budget", "label": "Budget Range", "type": "input", "required": true },
+        { "name": "hosting", "label": "Hosting & Maintenance", "type": "editor", "required": false },
+        { "name": "terms", "label": "Terms & Conditions", "type": "editor", "required": false }
+      ]
+    },
+    {
+      "name": "design",
+      "description": "Template for design projects",
+      "fields": [
+        { "name": "title", "label": "Project Title", "type": "input", "required": true },
+        { "name": "client", "label": "Client Name", "type": "input", "required": true },
+        { "name": "projectType", "label": "Design Type", "type": "list", "choices": ["Logo Design", "Brand Identity", "UI/UX Design", "Print Design", "Web Design", "Other"], "required": true },
+        { "name": "description", "label": "Project Description", "type": "editor", "required": true },
+        { "name": "targetAudience", "label": "Target Audience", "type": "input", "required": true },
+        { "name": "scope", "label": "Scope of Work", "type": "scope", "required": true },
+        { "name": "revisions", "label": "Number of Revisions", "type": "input", "required": true },
+        { "name": "timeline", "label": "Timeline", "type": "input", "required": true },
+        { "name": "budget", "label": "Budget Range", "type": "input", "required": true },
+        { "name": "fileFormats", "label": "File Formats Provided", "type": "input", "required": true },
+        { "name": "terms", "label": "Terms & Conditions", "type": "editor", "required": false }
+      ]
+    },
+    {
+      "name": "consulting",
+      "description": "Template for consulting projects",
+      "fields": [
+        { "name": "title", "label": "Project Title", "type": "input", "required": true },
+        { "name": "client", "label": "Client Name", "type": "input", "required": true },
+        { "name": "projectType", "label": "Consulting Type", "type": "list", "choices": ["Strategy", "Technical", "Business", "Process Improvement", "Training", "Other"], "required": true },
+        { "name": "description", "label": "Project Description", "type": "editor", "required": true },
+        { "name": "objectives", "label": "Project Objectives", "type": "editor", "required": true },
+        { "name": "scope", "label": "Scope of Work", "type": "scope", "required": true },
+        { "name": "timeline", "label": "Timeline", "type": "input", "required": true },
+        { "name": "budget", "label": "Budget Range", "type": "input", "required": true }
+      ]
+    }
+  ]
+}
