@@ -3,7 +3,14 @@
 
 const { Command } = require('commander');
 const chalk = require('chalk');
-const { createProposal, listTemplates, listSavedProposals, reloadProposal, showHelp } = require('../lib/commands');
+const {
+	createProposal,
+	listTemplates,
+	listSavedProposals,
+	reloadProposal,
+	reloadProposalInteractive,
+	showHelp,
+} = require('../lib/commands');
 const { initializeSettings, showSettings } = require('../lib/settings');
 
 const program = new Command();
@@ -37,6 +44,52 @@ program
 	.description('List available templates')
 	.action(() => {
 		listTemplates();
+	});
+
+program
+	.command('list')
+	.description('List saved proposals')
+	.action(async () => {
+		try {
+			await listSavedProposals();
+		} catch (error) {
+			console.error(chalk.red('Error:'), error.message);
+			process.exit(1);
+		}
+	});
+
+program
+	.command('reload')
+	.description('Reload and modify a saved proposal')
+	.option('-f, --file <filename>', 'Data file to reload')
+	.action(async (options) => {
+		try {
+			if (options.file) {
+				await reloadProposal(options.file);
+			} else {
+				await reloadProposalInteractive();
+			}
+		} catch (error) {
+			console.error(chalk.red('Error:'), error.message);
+			process.exit(1);
+		}
+	});
+
+program
+	.command('edit')
+	.description('Edit an existing proposal (alias for reload)')
+	.option('-f, --file <filename>', 'Data file to edit')
+	.action(async (options) => {
+		try {
+			if (options.file) {
+				await reloadProposal(options.file);
+			} else {
+				await reloadProposalInteractive();
+			}
+		} catch (error) {
+			console.error(chalk.red('Error:'), error.message);
+			process.exit(1);
+		}
 	});
 
 program
